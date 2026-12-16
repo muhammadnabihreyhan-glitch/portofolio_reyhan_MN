@@ -806,5 +806,9 @@ $$('.pf').forEach(p=>{const im=p.querySelector('.i1'),d=()=>p.classList.add('ok'
  if(!im||(im.complete&&im.naturalWidth))return d();im.addEventListener('load',d,{once:true});im.addEventListener('error',d,{once:true})});
 })();
 </script>
-</body>
+<!-- VERCEL ANALYTICS BUAT HTML BIASA -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script></body>
 </html>
