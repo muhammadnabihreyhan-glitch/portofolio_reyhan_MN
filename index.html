@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://USERNAME.github.io/REPO/foto.jpg">
 <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('th')||'dark'}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0F;--tx:#fff;--mut:#a7adc1;--c1:#00D4FF;--c2:#7C3AED;--ac:#00D4FF;--gl:rgba(22,22,34,.82);--bd:rgba(255,255,255,.16)}
 :root[data-theme=light]{--bg:#F4F6FB;--tx:#0f1222;--mut:#4b5269;--ac:#0e7490;--gl:rgba(255,255,255,.82);--bd:rgba(15,18,34,.14)}
@@ -53,7 +53,7 @@ h1 span{display:block;font-size:clamp(3.4rem,11vw,8.5rem);line-height:.95;letter
 #idc{width:min(270px,75vw);padding:14px;border-radius:24px;cursor:grab;touch-action:pan-y;user-select:none}
 .pf{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#1b1b2b;display:grid;place-items:center;margin-bottom:12px;color:#00d4ff}
 .pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.45s;pointer-events:none}
-.pf .i2{opacity:0;scale:1.15}.pf:hover .i2,.pf.alt .i2{opacity:1;scale:1.05}.pf:has(.i2):hover .i1,.pf.alt:has(.i2) .i1{opacity:0}
+.pf .i2{opacity:0;scale:1.15}
 .mq{overflow:hidden;border-block:1px solid var(--bd);padding:10px 0}
 .mq div{display:flex;width:max-content;animation:mq 28s linear infinite;font-size:1.8rem;white-space:pre}
 .mq.r div{animation-direction:reverse;color:var(--ac)}.mq:hover div{animation-play-state:paused}
@@ -151,12 +151,173 @@ nav{transition:scale .5s var(--e),backdrop-filter .5s var(--e)}nav.sc{scale:.98;
 #tip{position:absolute;z-index:2;pointer-events:none;translate:-50% calc(-100% - 16px);width:max-content;max-width:160px;text-align:center;font-size:.78rem;line-height:1.4;padding:8px 12px;border-radius:14px;background:var(--solid);border:1px solid var(--bd);box-shadow:0 10px 30px #0005;opacity:0;scale:.9;transition:opacity .3s var(--e),scale .3s var(--e)}#tip.s{opacity:1;scale:1}
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--tx);animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.1}}@keyframes shine{from{translate:-110% 0}to{translate:110% 0}}@keyframes flow{to{background-position:0 0,200% 0}}
+
+/* ===== UPGRADE: hitam-putih elegan, hero, foto 2-in-1, lanyard, planet pop-up, loading ===== */
+/*au*/
+.hero::before{content:"";position:absolute;inset:0 -50vw;z-index:-1;background:radial-gradient(var(--bd) 1px,transparent 1.5px) 0 0/26px 26px;opacity:.55;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+h1.nm{font-size:1rem}
+#hi{display:block;font:600 .9rem Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+#nm{display:block;font:700 clamp(2.6rem,8.4vw,5.8rem)/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+#nm em,#nm i{display:inline-block;font-style:normal}#nm em{white-space:nowrap}#nm i{opacity:0}
+.go #nm i{animation:letter .8s var(--e) var(--w) both}
+.sub{font-size:1.1rem;margin-top:14px}
+.bk{background:#000;color:#fff;border-color:#ffffff40}[data-theme=light] .bk{background:#0f1222}.ol{background:transparent}
+/* halo / bulan: circle reveal */
+#vis{position:relative}
+#halo{position:absolute;left:50%;top:90px;width:min(400px,100%);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#fff,#e6e6ee 55%,#8f90a4);box-shadow:0 0 120px #ffffff44;scale:0;z-index:-1}
+[data-theme=light] #halo{background:radial-gradient(circle,#2a2f45,#0f1222)}
+.go #halo{animation:halo 1.4s var(--e) .9s both}@keyframes halo{from{scale:0}to{scale:1}}
+/* foto 2-in-1 */
+.pf{animation:br 4s ease-in-out infinite;transition:scale .6s var(--e),box-shadow .6s var(--e)}@keyframes br{50%{translate:0 -6px}}
+.pf img{transition:opacity .7s var(--e),scale .7s var(--e),translate .7s var(--e),filter .7s var(--e)}
+.pf .i1{filter:grayscale(1)}
+.pf .i2{opacity:0;scale:1.15;filter:blur(8px) grayscale(.6)}
+.pf.alt .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px) grayscale(1)}
+.pf.alt .i2{opacity:1;scale:1;filter:blur(0) grayscale(0);animation:gl2 .4s steps(8) both}
+@keyframes gl2{0%,70%{filter:drop-shadow(5px 0 #0ff) drop-shadow(-5px 0 #f0f);translate:4px 0}35%{filter:drop-shadow(-5px 0 #0ff) drop-shadow(5px 0 #f0f);translate:-4px 0}to{filter:none;translate:0 0}}
+.pf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff66 50%,transparent 65%);translate:-110% 0}
+.pf.alt::after{animation:shine .9s var(--e) .15s}
+.lbl{position:absolute;left:10px;bottom:10px;z-index:2;padding:4px 12px;border-radius:99px;font-size:.78rem;background:var(--gl);color:var(--tx);border:1px solid var(--bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scale:.5;opacity:0;transition:scale .5s var(--pop),opacity .3s}
+.pf.alt .lbl{scale:1;opacity:1}
+@media(hover:hover){.pf:hover{scale:1.03;box-shadow:0 0 44px #00d4ff55}
+.pf:hover .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px) grayscale(1)}
+.pf:hover .i2{opacity:1;scale:1;filter:blur(0) grayscale(0);animation:gl2 .4s steps(8) both}
+.pf:hover::after{animation:shine .9s var(--e) .15s}.pf:hover .lbl{scale:1;opacity:1}}
+/* lanyard kain */
+#rope{position:relative;width:30px;overflow:hidden;border-radius:2px 2px 0 0;background:repeating-linear-gradient(90deg,#0000 0 2px,#ffffff10 2px 3px),repeating-linear-gradient(0deg,#0000 0 3px,#00000030 3px 4px),linear-gradient(90deg,#000,#2a1250 50%,#000);box-shadow:0 6px 14px #0006}
+.rt{display:flex;flex-direction:column;align-items:center;animation:rtm 10s linear infinite}
+.rt b{writing-mode:vertical-rl;font:600 8px/30px Inter,sans-serif;letter-spacing:.14em;white-space:pre;color:#ffffff99}
+@keyframes rtm{from{translate:0 -50%}to{translate:0 0}}
+.clip{position:relative;z-index:2;width:20px;height:32px;margin:-1px 0 -14px;border-radius:5px 5px 10px 10px;background:linear-gradient(90deg,#868b94,#fff 40%,#9aa0a8 60%,#666b73);box-shadow:inset 0 0 0 3px #0003,0 4px 8px #0006}
+.clip::after{content:"";position:absolute;left:50%;bottom:5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#1b1b2b;box-shadow:inset 0 1px 2px #000}
+[data-theme=light] #rope{background:repeating-linear-gradient(90deg,#0000 0 2px,#00000010 2px 3px),repeating-linear-gradient(0deg,#0000 0 3px,#0000001a 3px 4px),linear-gradient(90deg,#d8dae3,#fff 50%,#d8dae3)}
+[data-theme=light] .rt b{color:#000b}
+/* kartu HP: ripple + hold */
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(#00d4ffaa,transparent 70%);pointer-events:none;animation:rp .7s var(--e) forwards}@keyframes rp{to{scale:14;opacity:0}}
+.card.tc.hold{scale:.98}
+/* planet pop-up */
+#pop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s var(--e),visibility .4s}
+#pop.s{opacity:1;visibility:visible}
+#pop .card{width:min(380px,100%);scale:.9;transition:scale .5s var(--pop)}#pop.s .card{scale:1}
+#px{position:absolute;top:14px;right:14px;width:32px;height:32px}
+#pb{margin-top:18px}.r{display:flex;justify-content:space-between;font-size:.85rem}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1s var(--e)}
+/* loading rame */
+#ld{animation:out .3s 8s forwards}
+#ld::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/50px 50px;animation:gu 3s linear infinite}
+@keyframes gu{to{background-position:0 -50px,0 -50px}}
+#ld i{animation-duration:6s}
+#ld s{position:absolute;top:-10px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:fall 4s linear infinite}
+@keyframes fall{from{translate:0 0;opacity:0}15%,70%{opacity:1}50%{opacity:.3}to{translate:0 112vh;opacity:0}}
+#ld #lg{font-size:3.4rem;animation:pop 1s var(--e) both,lgl 2s ease-in-out 1s infinite}
+#lg span{color:#00e5ff;text-shadow:0 0 10px #00d4ff,0 0 26px #00d4ff}
+@keyframes lgl{50%{text-shadow:0 0 28px #00d4ff88,0 0 60px #7C3AED88}}
+#ld #ln{font-size:clamp(3.5rem,14vw,6rem)}#ln.bp{animation:bump .3s var(--e)}@keyframes bump{40%{scale:1.1}}
+#lic{position:relative;height:2.8rem;font-size:2.2rem}#lic span{display:inline-block;animation:jump .5s var(--e)}
+@keyframes jump{40%{translate:0 -22px}}
+#ld #lt{width:min(300px,72vw);height:8px;background:none;overflow:visible}
+#lk{height:100%;border-radius:99px;overflow:hidden;background:#ffffff22}
+#lb{border-radius:99px;background:linear-gradient(90deg,transparent,#fffc,transparent) 0 0/40% 100% no-repeat,linear-gradient(90deg,#00d4ff,#7C3AED,#ff5c8a,#00d4ff) 0 0/200% 100%;animation:shm 1.1s linear infinite}
+@keyframes shm{from{background-position:-80% 0,0 0}to{background-position:180% 0,200% 0}}
+#lo{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #00d4ff,0 0 30px #7C3AED}
+#lm{height:1.6em;overflow:hidden;color:#fff}.m{display:inline-block;animation:slup .45s var(--e)}@keyframes slup{from{translate:0 100%;opacity:0}}
+.dts span{animation:dt 1.2s infinite}.dts span:nth-child(2){animation-delay:.2s}.dts span:nth-child(3){animation-delay:.4s}@keyframes dt{0%,60%,100%{opacity:.2}30%{opacity:1}}
+#ld.fin #lg,#ld.fin #ln,#ld.fin #lt,#ld.fin #lm,#ld.fin #lic{animation:none;scale:.9;opacity:0;transition:scale .3s,opacity .3s}
+#ld.x{filter:blur(10px)}
+
+/* ===== UPGRADE 2: tombol premium, planet berkarakter, nama RGB, background hidup, animasi ===== */
+/* --- 1. TOMBOL PREMIUM --- */
+.mg{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;padding:15px 34px;font-weight:700;letter-spacing:.01em;translate:var(--mx,0px) calc(var(--my,0px) + var(--ty,0px));transition:translate .6s var(--pop),scale .4s var(--e),box-shadow .5s var(--e),background .4s var(--e),color .4s var(--e)}
+.mg:hover{--ty:-3px;scale:1.05}.mg:active{scale:.95}
+.mg::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff55 50%,transparent 70%);translate:-120% 0;pointer-events:none}
+.mg:hover::before{animation:shine .8s var(--e) 1}
+.ar{display:inline-block;margin-left:10px;transition:translate .4s var(--pop)}.mg:hover .ar{translate:6px 0}
+.rpl{position:absolute;border-radius:50%;background:#ffffff59;scale:0;pointer-events:none;animation:rpl .7s var(--e) forwards}@keyframes rpl{to{scale:1;opacity:0}}
+.bk{background:linear-gradient(180deg,#2c2c36,#000 70%,#14141a);color:#fff;border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #fffc,inset 0 -1px 0 #ffffff14,0 1px 2px #000a,0 8px 20px #0007,0 22px 44px #0006}
+.bk:hover{box-shadow:inset 0 1px 0 #fff,0 0 36px #6d6dffaa,0 0 90px #7C3AED77,0 18px 44px #000a}
+.ol{background:#ffffff14;color:var(--tx);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff55,0 8px 24px #0004}
+.ol:hover{background:#fff;color:#000;box-shadow:0 0 36px #ffffff66,0 14px 36px #0005}
+[data-theme=light] .ol{border-color:#0f122244;background:#ffffffaa}[data-theme=light] .ol:hover{background:#0f1222;color:#fff}
+@media(hover:none){.mg{padding:16px 36px}.mg:active{scale:.97}}
+/* --- 2. MARQUEE 1 BARIS + PLANET BERKARAKTER --- */
+.mq{border:0;padding:18px 0}
+.mq div{font-size:clamp(2.6rem,8vw,5rem);color:transparent;-webkit-text-stroke:1px var(--tx);opacity:.5;line-height:1.3;animation:mqa 10s ease-in-out infinite alternate}
+@keyframes mqa{from{translate:0 0}to{translate:-14% 0}}
+.pl{scale:var(--ds,1);opacity:var(--do,1)}.pl.on{scale:calc(var(--ds,1)*1.35)}
+.pl s{position:absolute;pointer-events:none}
+.pl-html{animation:spin var(--t) linear infinite reverse}
+.fl{width:34%;height:46%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(#ffe066,#ff6a00 55%,transparent 72%);filter:blur(1px);transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate}
+.fl:nth-of-type(1){left:4%;bottom:70%;rotate:-28deg;animation-duration:.45s}.fl:nth-of-type(2){left:33%;bottom:84%;height:58%;animation-duration:.6s}.fl:nth-of-type(3){left:62%;bottom:70%;rotate:28deg;animation-duration:.5s}
+@keyframes fl{from{scale:.8 .7;opacity:.8}to{scale:1.1 1.2;opacity:1}}
+.pl-css::before,.pl-css::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #74c0fc;pointer-events:none;animation:wv 2.4s ease-out infinite}.pl-css::after{animation-delay:1.2s}
+@keyframes wv{from{scale:1;opacity:.8}to{scale:1.9;opacity:0}}
+.pl-javascript{animation:spin var(--t) linear infinite reverse,fz 3s infinite}
+@keyframes fz{0%,90%,100%{filter:none}93%{filter:brightness(1.7)}}
+.bolt{right:-34%;top:-46%;font-size:1.5em;opacity:0;filter:drop-shadow(0 0 6px #fff59d);animation:bt 3s infinite}
+@keyframes bt{0%,90%,100%{opacity:0;scale:.6}92%,96%{opacity:1;scale:1.25}94%{opacity:.2}}
+.bb{bottom:85%;width:7px;height:7px;border-radius:50%;border:1px solid #fffa;background:#ffffff33;animation:bbr 2.4s ease-in infinite}
+.bb:nth-of-type(1){left:18%;--bx:-6px}.bb:nth-of-type(2){left:48%;--bx:8px;animation-delay:.8s}.bb:nth-of-type(3){left:72%;--bx:-4px;animation-delay:1.6s}
+@keyframes bbr{from{translate:0 14px;opacity:.9}to{translate:var(--bx) -30px;opacity:0}}
+.dr{top:92%;width:6px;height:7px;border-radius:0 0 50% 50%/0 0 80% 80%;background:#e64980;transform-origin:50% 0;animation:drp 3s ease-in infinite}
+.dr:nth-of-type(1){left:26%}.dr:nth-of-type(2){left:62%;animation-delay:1.4s}
+@keyframes drp{0%{scale:1 .3;translate:0 0;opacity:1}40%{scale:1 2.6}75%{scale:1 1;translate:0 26px;opacity:1}100%{translate:0 40px;opacity:0}}
+.pl:hover .dr,.pl.on .dr{animation-duration:.9s}
+.pl-github{--c:#0d0d12!important;color:#fff!important}
+.pl-github svg{width:56%;fill:#fff;position:relative}
+.pl-github::before{content:"";position:absolute;inset:-52%;border-radius:50%;pointer-events:none;background:conic-gradient(#fff,#555,#fff,#555,#fff);-webkit-mask:radial-gradient(closest-side,transparent 80%,#000 82%,#000 95%,transparent 97%);mask:radial-gradient(closest-side,transparent 80%,#000 82%,#000 95%,transparent 97%);transform:perspective(200px) rotateX(72deg) rotate(0);animation:rg 4s linear infinite}
+@keyframes rg{to{transform:perspective(200px) rotateX(72deg) rotate(360deg)}}
+/* pop-up kartu iOS */
+#pop .card{text-align:center}#pop .r{text-align:left}
+#pi{display:grid;place-items:center;height:112px}
+#pi .pl{position:relative;left:auto;top:auto;translate:none;width:84px;font-size:1.5rem;pointer-events:none;scale:1;opacity:1;animation:none}
+#pgo{margin-top:6px}
+/* --- 3. NAMA RGB ELEGAN --- */
+:root{--n0:#fff}:root[data-theme=light]{--n0:#0f1222}
+#nm{position:relative;padding-bottom:.06em}#nm i{color:var(--tx);text-shadow:0 0 22px #7c3aed88}
+#nm.rgb{color:transparent;background:linear-gradient(100deg,var(--n0) 0%,var(--n0) 12%,#00e5ff 32%,#8b5cf6 52%,#ff5c8a 72%,var(--n0) 90%,var(--n0) 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;transform-origin:0 50%;filter:drop-shadow(0 1px 0 #6b6b80) drop-shadow(0 2px 0 #4b4b5c) drop-shadow(0 3px 0 #2b2b38) drop-shadow(0 14px 22px #7c3aed88);animation:nrgb 8s ease-in-out infinite alternate;transition:scale .5s var(--pop)}
+[data-theme=light] #nm.rgb{filter:drop-shadow(0 1px 0 #cfd3e2) drop-shadow(0 2px 0 #b9bed2) drop-shadow(0 12px 18px #7c3aed55)}
+#nm.rgb::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;color:transparent;background:linear-gradient(100deg,transparent 40%,#ffffffe6 50%,transparent 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nsh 3s linear infinite;pointer-events:none}
+[data-theme=light] #nm.rgb::after{background-image:linear-gradient(100deg,transparent 40%,#ffffffcc 50%,transparent 60%)}
+#nm.rgb:hover{scale:1.02;animation-duration:3s}
+@keyframes nrgb{to{background-position:100% 0}}@keyframes nsh{from{background-position:130% 0}to{background-position:-30% 0}}
+.ul{height:3px;width:min(260px,60%);margin-top:10px;border-radius:9px;background:linear-gradient(90deg,#00d4ff,#7C3AED,#ff5c8a);scale:0 1}.ul.on{scale:1 1;transition:scale 1s var(--e)}
+#nm u{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #00e5ff);pointer-events:none;animation:sp2 .8s var(--e) forwards}
+@keyframes sp2{0%{scale:0;rotate:0deg}50%{scale:1.2;opacity:1}to{scale:0;rotate:90deg;opacity:0}}
+/* --- 4. BACKGROUND HIDUP --- */
+#au{inset:0;background:none;animation:none;opacity:1;overflow:hidden}
+#au b{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.35;will-change:transform}
+.au1{left:-15vmax;top:-10vmax;background:#00d4ff;animation:a1 16s ease-in-out infinite alternate}
+.au2{right:-18vmax;top:20vmax;background:#7C3AED;animation:a2 16s ease-in-out -5s infinite alternate}
+.au3{left:20vmax;bottom:-25vmax;background:#ff3c78;animation:a3 16s ease-in-out -10s infinite alternate}
+@keyframes a1{to{transform:translate(18vmax,12vmax) scale(1.25)}}@keyframes a2{to{transform:translate(-16vmax,-10vmax) scale(.8)}}@keyframes a3{to{transform:translate(-12vmax,-14vmax) scale(1.2)}}
+[data-theme=light] #au b{opacity:.55}[data-theme=light] .au1{background:#9ad8ff}[data-theme=light] .au2{background:#c9b8ff}[data-theme=light] .au3{background:#ffc2dc}
+body::before{opacity:.28;animation:gup 24s linear infinite}@keyframes gup{to{background-position:0 -60px,0 -60px}}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#dust s{position:absolute;bottom:-10px;width:2px;height:2px;border-radius:50%;background:var(--tx);opacity:0;animation:dust linear infinite}
+@keyframes dust{0%{translate:0 0;opacity:0}15%{opacity:.4}50%{opacity:.15}85%{opacity:.4}to{translate:var(--dx,0px) -110vh;opacity:0}}
+#glw{width:520px;height:520px;margin:-260px;opacity:.2}
+/* --- 5. ANIMASI TAMBAHAN --- */
+h2{position:relative;transition:opacity .8s var(--e),transform .8s var(--e)}
+h2.hd:not(.in){opacity:0;transform:translateY(34px)}
+h2::after{content:"";display:block;height:3px;width:0;margin-top:10px;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2),#ff5c8a);transition:width 1s var(--e) .3s}
+h2.in::after{width:min(180px,40%)}#contact h2::after{margin-inline:auto}
+.rv:not(.in){scale:.9}
+nav .sp{position:relative}nav .sp::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #7C3AED;pointer-events:none;animation:hp 2s ease-out infinite}
+@keyframes hp{from{scale:1;opacity:.9}to{scale:1.22 1.6;opacity:0}}
+.fm{overflow:hidden;margin-top:12px;font-size:.85rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.fm div{display:flex;width:max-content;animation:mq 40s linear infinite;white-space:pre}
+#bar{height:4px;width:0;transform:none}
+#bar::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #00d4ff,0 0 26px #7C3AED}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:50%;bottom:0;height:2px;width:0;translate:-50% 0;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s var(--e)}
+.links a.on::after,.links a:hover::after{width:60%}.links a.on{color:var(--ac)}
 </style>
 <noscript><style>.rv{opacity:1;translate:none}#ld{display:none}</style></noscript>
 </head>
 <body>
-<div id="ld"><i></i><i></i><i></i><b class="f" id="lg">RMN.</b><b class="f" id="ln">0%</b><div id="lt"><div id="lb"></div></div><p id="lm">Memuat Portofolio...</p></div>
-<div id="au"></div><div id="glw"></div><div id="bar"></div>
+<div id="ld"><i></i><i></i><i></i><b class="f" id="lg">RMN<span>.</span></b><div id="lic"></div><b class="f" id="ln">0%</b><div id="lt"><div id="lk"><div id="lb"></div></div><em id="lo"></em></div><p id="lm"></p></div>
+<div id="au"><b class="au1"></b><b class="au2"></b><b class="au3"></b></div><div id="dust"></div><div id="glw"></div><div id="bar"></div>
 <nav>
   <a href="#home" class="f">RMN.</a>
   <div class="links"><a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#music">Musik</a><a href="#focus">Fokus</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a></div>
@@ -172,14 +333,16 @@ nav{transition:scale .5s var(--e),backdrop-filter .5s var(--e)}nav.sc{scale:.98;
   <div>
     <p class="badge" data-in style="--w:.35s"><i></i>Tersedia untuk proyek freelance</p>
     <!-- GANTI DI SINI: nama & bio -->
-    <h1 aria-label="Halo, saya Reyhan MN"><em id="hi" aria-hidden="true">Halo, saya</em> <span aria-hidden="true" data-in style="--w:1.05s">Reyhan MN</span></h1>
-    <div class="type f" id="ty" data-in style="--w:1.35s"></div>
-    <p class="mut" data-in style="--w:1.5s">Saya membantu bisnis dan individu membangun website yang modern, cepat, dan mudah digunakan.</p>
-    <div class="cta" data-in style="--w:1.65s"><a href="#projects" class="btn p">Lihat Portofolio Saya</a><a href="cv.pdf" download class="btn">Unduh CV</a></div>
+    <h1 class="nm" aria-label="Reyhan Muhammad Nabih"><em id="hi" aria-hidden="true">Halo, saya</em><b id="nm" aria-hidden="true"></b></h1>
+    <div class="ul" id="ul"></div>
+    <p class="sub f" data-in style="--w:1.6s">Junior Web Developer • Siswa PPLG, Bandung</p>
+    <div class="type f" id="ty" data-in style="--w:1.7s"></div>
+    <p class="mut" data-in style="--w:1.8s">Saya membantu bisnis dan individu membangun website yang modern, cepat, dan mudah digunakan.</p>
+    <div class="cta" data-in style="--w:1.95s"><a href="#projects" class="btn bk mg">View My Work <span class="ar">→</span></a><a href="cv.pdf" download class="btn ol mg">Download CV</a></div>
   </div>
-  <div id="vis" data-in style="--w:.9s"><div id="lan"><i id="rope"></i>
+  <div id="vis" data-in style="--w:.9s"><div id="halo"></div><div id="lan"><div id="rope"><div class="rt"></div></div><div class="clip"></div>
     <div class="card" id="idc">
-      <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Reyhan Muhammad Nabih" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"></div>
+      <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Reyhan Muhammad Nabih" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"><span class="lbl">Dark Mode 🖤</span></div>
       <h3>Reyhan Muhammad Nabih</h3><p class="mut">Junior Web Developer · PPLG</p>
     </div>
   </div></div>
@@ -196,7 +359,7 @@ nav{transition:scale .5s var(--e),backdrop-filter .5s var(--e)}nav.sc{scale:.98;
     <p>Saat ini saya terbuka untuk proyek freelance baru. Silakan menghubungi saya untuk mendiskusikan kebutuhan Anda.</p>
   </div>
   <div class="card rv">
-    <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Foto Reyhan" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"></div>
+    <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Foto Reyhan" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"><span class="lbl">Alter Ego</span></div>
     <p><b>Junior Web Developer</b><br>Bandung, Indonesia<br>Terbuka untuk proyek</p>
   </div>
 </div></section>
@@ -236,8 +399,9 @@ nav{transition:scale .5s var(--e),backdrop-filter .5s var(--e)}nav.sc{scale:.98;
   </div>
 </section>
 </main>
-<footer>© 2026 Reyhan Muhammad Nabih</footer>
+<footer>© 2026 Reyhan Muhammad Nabih<div class="fm"><div></div></div></footer>
 <button class="ib" id="up" aria-label="Kembali ke atas">↑</button>
+<div id="pop" role="dialog" aria-modal="true"><div class="card"><button class="ib" id="px" aria-label="Tutup">✕</button><div id="pi"></div><h3 id="pt"></h3><p class="mut" id="pd"></p><div id="pb"></div><button class="btn p" id="pgo">Lihat Proyek Terkait →</button></div></div>
 <div id="toast" role="status">Berhasil disalin!</div>
 
 <script>
@@ -248,7 +412,7 @@ clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fine=matchMedia('(hover:hover) and (poi
 $('#br').innerHTML=[['&lt;/&gt;','Clean Code','Struktur kode yang rapi dan mudah dikembangkan.'],['📱','Responsive','Optimal di HP, tablet, dan desktop.'],['✨','Modern Design','Desain modern dengan detail menarik.'],['🖱️','Interactive','Interaksi dan animasi fungsional.']].map(a=>`<div class="card rv"><div class="big">${a[0]}</div><h3>${a[1]}</h3><p class="mut">${a[2]}</p></div>`).join('');
 $('#fc').innerHTML=[['Pengembangan Front-End','Membangun antarmuka yang rapi, cepat, dan mudah dipelihara menggunakan HTML, CSS, dan JavaScript.'],['Desain Antarmuka','Merancang tampilan yang konsisten dan menarik dengan Canva serta prinsip desain antarmuka modern.'],['Fitur Dinamis','Menerapkan fitur dinamis untuk kebutuhan website bisnis menggunakan PHP.'],['Performa dan Responsivitas','Memastikan website memuat dengan cepat dan tampil optimal di berbagai ukuran layar.']].map((a,i)=>`<div class="card rv"><div class="big f">0${i+1}</div><h3>${a[0]}</h3><p class="mut">${a[1]}</p></div>`).join('');
 $('#mq').textContent='HTML ✦ CSS ✦ JAVASCRIPT ✦ PHP ✦ CANVA ✦ GITHUB ✦ UI DESIGN ✦ '.repeat(4);
-const m2=$('.mq').cloneNode(true);m2.classList.add('r');m2.firstElementChild.removeAttribute('id');$('.mq').after(m2);
+
 const W=['Web Developer','Front-End Developer','UI Designer','Freelancer'];let wi=0,ci=0,del=0;
 function type(){const w=W[wi];ci+=del?-1:1;$('#ty').textContent=w.slice(0,ci);let t=del?35:60+Math.random()*60;
 if(!del&&ci===w.length){del=1;t=1500}else if(del&&!ci){del=0;wi=(wi+1)%W.length;t=300}setTimeout(type,t)}
@@ -307,17 +471,17 @@ c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.cli
 set('--x',x+'px');set('--y',y+'px');if(!calm){set('--rx',clamp((.5-y/r.height)*k,-12,12)+'deg');set('--ry',clamp((x/r.width-.5)*k,-12,12)+'deg');set('--lift','-8px')}};
 c.onpointerleave=()=>{c.classList.remove('h');['--x','--y','--rx','--ry','--lift'].forEach(p=>c.style.removeProperty(p))}})}
 function loop(t){const h=Math.min((t-last)/1000,.033);last=t;
-if(drag){a+=(ta-a)*.25;y+=(ty-y)*.25;av=vy=0}else{av+=-a*90*h;av*=Math.pow(.2,h);a=clamp(a+av*h,-32,32);vy+=-y*160*h;vy*=Math.pow(.12,h);y=clamp(y+vy*h,-25,80)}
+if(drag){a+=(ta-a)*.25;y+=(ty-y)*.25;av=vy=0}else{av+=-a*50*h;av*=Math.pow(.3,h);a=clamp(a+av*h,-32,32);vy+=-y*100*h;vy*=Math.pow(.12,h);y=clamp(y+vy*h,-25,80)}
 lan.style.transform=`rotate(${a.toFixed(2)}deg)`;rope.style.height=(60+y).toFixed(1)+'px';
 if(scrollY!==ly){if(ly>=0&&!calm)av+=clamp(scrollY-ly,-60,60)*.5;ly=scrollY;
-$('#bar').style.transform=`scaleX(${ly/(R.scrollHeight-innerHeight||1)})`;$('#up').classList.toggle('s',ly>500);
+$('#bar').style.width=(ly/(R.scrollHeight-innerHeight||1)*100)+'%';$('#up').classList.toggle('s',ly>500);
 let cur='home';$$('header[id],section[id]').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<200&&s.id!=='bring')cur=s.id;
 if(!calm)s.style.setProperty('--py',clamp(r.top*.05,-20,20)+'px')});
 $$('.links a').forEach(l=>l.classList.toggle('on',l.hash==='#'+cur));
 $('nav').classList.toggle('sc',ly>40);if(!calm)$('#wc').style.setProperty('--wy',ly*.35+'px')}
-if(mx>-999){gx+=(mx-gx)*.08;gy+=(my-gy)*.08;glw.style.translate=`${gx}px ${gy}px`;
+if(mx>-999){gx+=(mx-gx)*.06;gy+=(my-gy)*.06;glw.style.translate=`${gx}px ${gy}px`;
 if(!calm){ax+=((mx/innerWidth-.5)*50-ax)*.06;ay+=((my/innerHeight-.5)*50-ay)*.06}}
-if(!calm)aur.style.translate=`${ax}px ${ay-ly*.03}px`;
+if(!calm&&fine)aur.style.translate=`${ax}px ${ay-clamp(ly*.01,0,20)}px`;
 requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 $('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -331,17 +495,88 @@ const O=[['40%','12s'],['70%','22s'],['100%','36s']].map(([w,t])=>{const o=docum
 const hide=()=>{sol.classList.remove('stop');tip.classList.remove('s');$$('.pl').forEach(p=>p.classList.remove('on'))};
 P.forEach(([n,d,ic,col,o,deg,fg='#fff'])=>{const p=document.createElement('button'),r=deg*Math.PI/180;p.className='pl';p.innerHTML=ic;p.setAttribute('aria-label',n+' - '+d);
 p.style.cssText=`left:${50+50*Math.cos(r)}%;top:${50+50*Math.sin(r)}%;--c:${col};color:${fg}`;O[o].append(p);
-const show=()=>{hide();sol.classList.add('stop');p.classList.add('on');const q=sol.getBoundingClientRect(),b=p.getBoundingClientRect();tip.innerHTML=`<b>${n}</b><br>${d}`;
+const show=()=>{hide();sol.classList.add('stop');p.classList.add('on');const q=sol.getBoundingClientRect(),b=p.getBoundingClientRect();tip.innerHTML=`<b>${n}</b> - ${d}, ${PCT[n]}%`;
 tip.style.left=clamp(b.x+b.width/2-q.x,80,q.width-80)+'px';tip.style.top=b.y-q.y+'px';tip.classList.add('s')};
 p.onpointerenter=p.onfocus=p.onclick=show;p.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};p.onblur=hide});
 addEventListener('pointerdown',e=>{if(!e.target.closest('.pl'))hide()});
 
-// GANTI DI SINI: durasi (ms) & teks loading
-const DUR=calm?1:2800,MSG=['Memuat Portofolio...','Menyiapkan Desain...','Hampir Selesai...','Welcome!'];
+
+
+// ===== LOADING (3.2 dtk). GANTI DI SINI: durasi, teks, ikon =====
+const DUR=calm?1:3200,MSG=['Halo, selamat datang','Memuat Portofolio','Menyiapkan Desain','Menyiapkan Foto Dark','Hampir Selesai'],IC=['💻','🎨','🌶️'];
 $('#hi').innerHTML=[...'Halo, saya'].map((c,i)=>`<i style="--w:${(.5+i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('');
-const t0=performance.now();(function load(t){const p=clamp((t-t0)/DUR,0,1),e=(1-Math.cos(Math.PI*p))/2,m=MSG[Math.floor(e*3.001)];
-$('#ln').textContent=Math.round(e*100)+'%';$('#lb').style.transform=`scaleX(${e})`;if($('#lm').textContent!==m)$('#lm').textContent=m;
-if(p<1)requestAnimationFrame(load);else setTimeout(()=>{$('#ld').classList.add('x');R.classList.add('go');setTimeout(type,1400)},350)})(t0);
+// nama serif huruf per huruf
+$('#nm').innerHTML='Reyhan Muhammad Nabih'.split(' ').map((w,j,A)=>`<em>${[...w].map((c,i)=>`<i style="--w:${(.95+(A.slice(0,j).join('').length+j+i)*.045).toFixed(2)}s">${c}</i>`).join('')}</em>`).join(' ');
+// teks motif lanyard
+{const T='REYHAN • PPLG • DEVELOPER • RMN • '.repeat(6);$('.rt').innerHTML=`<b>${T}</b><b>${T}</b>`}
+const ld=$('#ld'),ln=$('#ln');
+for(let i=0;i<(innerWidth<700?10:20);i++){const q=document.createElement('s');q.style.cssText=`left:${Math.random()*100}%;animation-duration:${3+Math.random()*3}s;animation-delay:-${Math.random()*5}s`;ld.append(q)}
+function boom(x,y){for(let i=0;i<12;i++){const q=document.createElement('i'),a=i*.524;q.className='spk';q.style.cssText=`left:${x}px;top:${y}px;z-index:1001;background:${['#00D4FF','#7C3AED','#ff5c8a'][i%3]};--dx:${Math.cos(a)*90}px;--dy:${Math.sin(a)*90}px`;document.body.append(q);setTimeout(()=>q.remove(),700)}}
+let lp=-1,lm=-1,lc=-1;const t0=performance.now();
+(function load(t){const p=clamp((t-t0)/DUR,0,1),e=(1-Math.cos(Math.PI*p))/2,pc=Math.round(e*100),mi=Math.min(4,Math.floor(p*5)),ci=Math.floor((t-t0)/500)%3;
+ln.textContent=pc+'%';if(pc!==lp){lp=pc;ln.classList.remove('bp');void ln.offsetWidth;ln.classList.add('bp')}
+$('#lb').style.transform=`scaleX(${e})`;$('#lo').style.left=e*100+'%';
+if(mi!==lm){lm=mi;$('#lm').innerHTML=`<span class="m">${MSG[mi]}<span class="dts"><span>.</span><span>.</span><span>.</span></span></span>`}
+if(ci!==lc){lc=ci;$('#lic').innerHTML=`<span>${IC[ci]}</span>`}
+if(p<1)requestAnimationFrame(load);else{ld.classList.add('fin');boom(innerWidth/2,innerHeight/2);
+setTimeout(()=>{ld.classList.add('x');R.classList.add('go');setTimeout(type,1400);nameDone()},300)}})(t0);
+
+// ===== KARTU DI HP: auto-angkat saat masuk layar, tahan = tilt + ripple + getar =====
+if(!fine){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;c.style.setProperty('--lift','-8px');c.classList.add('h');setTimeout(()=>{if(!c.classList.contains('hold')){c.classList.remove('h');c.style.removeProperty('--lift')}},1200)}}),{threshold:.6});
+tc.forEach(c=>{so.observe(c);let tm,on=0;const set=(k,v)=>c.style.setProperty(k,v),
+tilt=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=r.width>450?8:24;set('--x',x+'px');set('--y',y+'px');set('--rx',clamp((.5-y/r.height)*k,-12,12)+'deg');set('--ry',clamp((x/r.width-.5)*k,-12,12)+'deg')},
+end=()=>{clearTimeout(tm);if(!on)return;on=0;c.classList.remove('h','hold');['--x','--y','--rx','--ry','--lift'].forEach(p=>c.style.removeProperty(p))};
+c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;tm=setTimeout(()=>{on=1;c.classList.add('h','hold');set('--lift','-8px');navigator.vibrate&&navigator.vibrate(10);tilt(e);
+const rp=document.createElement('i'),r=c.getBoundingClientRect();rp.className='rip';rp.style.left=e.clientX-r.left+'px';rp.style.top=e.clientY-r.top+'px';c.append(rp);setTimeout(()=>rp.remove(),700)},200)});
+c.addEventListener('pointermove',e=>{if(on)tilt(e)});['pointerup','pointercancel','pointerleave'].forEach(v=>c.addEventListener(v,end))});
+// foto ganti otomatis tiap 3.5 detik
+if(!calm)setInterval(()=>$$('.pf').forEach(p=>p.classList.toggle('alt')),3500)}
+
+// ===== POP-UP PLANET. GANTI DI SINI: skill & persen (contoh, sesuaikan dengan kemampuanmu) =====
+const S={HTML:[['Struktur & semantik',85],['Form & aksesibilitas',75],['SEO dasar',70]],CSS:[['Layout Flex/Grid',85],['Animasi',80],['Responsive',88]],JavaScript:[['DOM & event',78],['Interaksi & animasi',72],['Logika dasar',70]],PHP:[['Dasar PHP',60],['Form & data',55],['CRUD sederhana',50]],Canva:[['Poster & feed',85],['Branding sederhana',75],['Mockup UI',70]],GitHub:[['Git dasar',70],['GitHub Pages',85],['Kolaborasi',60]]};
+const pop=$('#pop'),shut=()=>pop.classList.remove('s'),
+openPop=l=>{const [n,d]=l.split(' - ');$('#pt').textContent=n;$('#pd').textContent=d;window.curT=n;pIcon(l);
+$('#pb').innerHTML=(S[n]||[]).map(([k,v])=>`<div class="r"><span>${k}</span><b>${v}%</b></div><div class="bar"><i data-w="${v}"></i></div>`).join('');
+pop.classList.add('s');setTimeout(()=>$$('#pb .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),80)};
+$$('.pl').forEach(p=>p.addEventListener('click',()=>openPop(p.getAttribute('aria-label'))));
+$('#px').onclick=shut;pop.onclick=e=>{if(e.target===pop)shut()};addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+// ===== TOMBOL PREMIUM: magnetic (<=40px, maks 6px) + ripple + getar =====
+const mg=$$('.mg');
+if(fine&&!calm)addEventListener('pointermove',e=>mg.forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.x+r.width/2),dy=e.clientY-(r.y+r.height/2),
+ox=Math.max(Math.abs(dx)-r.width/2,0),oy=Math.max(Math.abs(dy)-r.height/2,0);
+if(Math.hypot(ox,oy)<40){b.style.setProperty('--mx',clamp(dx*.15,-6,6)+'px');b.style.setProperty('--my',clamp(dy*.2,-6,6)+'px')}else{b.style.removeProperty('--mx');b.style.removeProperty('--my')}}),{passive:true});
+mg.forEach(b=>b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,q=document.createElement('span');q.className='rpl';
+q.style.cssText=`width:${z}px;height:${z}px;left:${(e.clientX||r.x+r.width/2)-r.x-z/2}px;top:${(e.clientY||r.y+r.height/2)-r.y-z/2}px`;b.append(q);setTimeout(()=>q.remove(),700);navigator.vibrate&&navigator.vibrate(10)}));
+
+// ===== PLANET BERKARAKTER. GANTI DI SINI: persen tooltip =====
+const PCT={HTML:85,CSS:88,JavaScript:78,PHP:60,Canva:85,GitHub:85};
+const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const FX={html:'<s class="fl"></s><s class="fl"></s><s class="fl"></s>',javascript:'<s class="bolt">⚡</s>',php:'<s class="bb"></s><s class="bb"></s><s class="bb"></s>',canva:'<s class="dr"></s><s class="dr"></s>'};
+$$('.pl').forEach(p=>{const k=p.getAttribute('aria-label').split(' - ')[0].toLowerCase();p.classList.add('pl-'+k);if(k==='github')p.innerHTML=GH;p.insertAdjacentHTML('beforeend',FX[k]||'')});
+// efek depth 3D: planet depan membesar, belakang mengecil + transparan
+const solEl=$('#sol');let solVis=1;new IntersectionObserver(e=>solVis=e[0].isIntersecting).observe(solEl);
+(function depth(){if(solVis&&!calm){const q=solEl.getBoundingClientRect(),cy=q.y+q.height/2;
+$$('.pl').forEach(p=>{const b=p.getBoundingClientRect(),d=clamp((b.y+b.height/2-cy)/(q.height/2),-1,1);p.style.setProperty('--ds',(1+d*.2).toFixed(3));p.style.setProperty('--do',(.7+.3*(d+1)/2).toFixed(2));p.style.zIndex=d>0?2:1})}
+requestAnimationFrame(depth)})();
+// pop-up: ikon besar + tombol proyek terkait. GANTI DI SINI: tech -> proyek (data-k)
+function pIcon(l){const s=$$('.pl').find(x=>x.getAttribute('aria-label')===l);if(!s)return;const d=document.createElement('div');d.className=s.className.replace(/\bon\b/,'');
+d.style.setProperty('--c',s.style.getPropertyValue('--c'));d.style.color=s.style.color;d.innerHTML=s.innerHTML;$('#pi').replaceChildren(d)}
+const PJ={HTML:'app',CSS:'app',JavaScript:'app'};
+$('#pgo').onclick=()=>{shut();let c=PJ[window.curT]&&$(`.pj[data-k="${PJ[window.curT]}"]`);
+if(c&&c.style.display==='none')$('.tabs button[data-f="all"]').click();
+const t=c||$('#projects');setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:c?'center':'start'});if(c){c.classList.add('h');setTimeout(()=>c.classList.remove('h'),1800)}},250)};
+
+// ===== NAMA: setelah animasi huruf selesai -> gradient RGB + underline =====
+function nameDone(){setTimeout(()=>{const n=$('#nm');n.textContent='Reyhan Muhammad Nabih';n.dataset.t=n.textContent;n.classList.add('rgb');$('#ul').classList.add('on');
+if(fine&&!calm)n.addEventListener('pointerenter',()=>{for(let i=0;i<3;i++){const u=document.createElement('u');u.style.left=10+Math.random()*80+'%';u.style.top=Math.random()*80+'%';u.style.animationDelay=i*.12+'s';n.append(u);setTimeout(()=>u.remove(),1000)}})},calm?50:2900)}
+
+// ===== BACKGROUND: star dust (CSS animasi, elemen dibuat sekali). GANTI DI SINI: jumlah =====
+for(let i=0;i<(innerWidth<700?12:30);i++){const q=document.createElement('s');q.style.cssText=`left:${Math.random()*100}%;animation-duration:${14+Math.random()*16}s;animation-delay:-${Math.random()*20}s;--dx:${(Math.random()-.5)*80}px;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px`;$('#dust').append(q)}
+
+// ===== ANIMASI TAMBAHAN: judul section, footer berjalan =====
+$$('h2').forEach(h=>{h.classList.add('hd');io.observe(h)});
+$('.fm div').textContent='Dibuat oleh Reyhan MN, nu kasep   •   '.repeat(14);
 </script>
 </body>
 </html>
