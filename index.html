@@ -170,9 +170,9 @@ h1.nm{font-size:1rem}
 /* foto 2-in-1 */
 .pf{animation:br 4s ease-in-out infinite;transition:scale .6s var(--e),box-shadow .6s var(--e)}@keyframes br{50%{translate:0 -6px}}
 .pf img{transition:opacity .7s var(--e),scale .7s var(--e),translate .7s var(--e),filter .7s var(--e)}
-.pf .i1{filter:grayscale(1)}
+
 .pf .i2{opacity:0;scale:1.15;filter:blur(8px) grayscale(.6)}
-.pf.alt .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px) grayscale(1)}
+.pf.alt .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px)}
 .pf.alt .i2{opacity:1;scale:1;filter:blur(0) grayscale(0);animation:gl2 .4s steps(8) both}
 @keyframes gl2{0%,70%{filter:drop-shadow(5px 0 #0ff) drop-shadow(-5px 0 #f0f);translate:4px 0}35%{filter:drop-shadow(-5px 0 #0ff) drop-shadow(5px 0 #f0f);translate:-4px 0}to{filter:none;translate:0 0}}
 .pf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff66 50%,transparent 65%);translate:-110% 0}
@@ -180,7 +180,7 @@ h1.nm{font-size:1rem}
 .lbl{position:absolute;left:10px;bottom:10px;z-index:2;padding:4px 12px;border-radius:99px;font-size:.78rem;background:var(--gl);color:var(--tx);border:1px solid var(--bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scale:.5;opacity:0;transition:scale .5s var(--pop),opacity .3s}
 .pf.alt .lbl{scale:1;opacity:1}
 @media(hover:hover){.pf:hover{scale:1.03;box-shadow:0 0 44px #00d4ff55}
-.pf:hover .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px) grayscale(1)}
+.pf:hover .i1{opacity:0;scale:1.08;translate:-12px 0;filter:blur(6px)}
 .pf:hover .i2{opacity:1;scale:1;filter:blur(0) grayscale(0);animation:gl2 .4s steps(8) both}
 .pf:hover::after{animation:shine .9s var(--e) .15s}.pf:hover .lbl{scale:1;opacity:1}}
 /* lanyard kain */
@@ -312,12 +312,71 @@ nav .sp{position:relative}nav .sp::after{content:"";position:absolute;inset:-2px
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:50%;bottom:0;height:2px;width:0;translate:-50% 0;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s var(--e)}
 .links a.on::after,.links a:hover::after{width:60%}.links a.on{color:var(--ac)}
+
+/* ===== UPGRADE 3: loading Daffa, ID card bandul, Tentang Saya parallax, background elegant ===== */
+/* --- 1. LOADING --- */
+#ld{background:#020605;overflow:hidden}#ld::before{display:none}
+#lgw{position:absolute;left:50%;top:50%;width:75vmin;height:75vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(#10d9b42e,#10d9b410 45%,transparent 68%);animation:lgp 3s ease-in-out infinite alternate}
+@keyframes lgp{to{scale:1.15;opacity:.7}}
+#cubes{position:absolute;inset:0;perspective:700px;pointer-events:none;transition:opacity .4s}
+.cw{position:absolute;animation:flt var(--fd) ease-in-out infinite alternate}@keyframes flt{from{translate:0 -16px}to{translate:10px 18px}}
+.cb{position:relative;width:var(--z);height:var(--z);transform-style:preserve-3d;animation:cbr 9s linear infinite}@keyframes cbr{to{transform:rotateX(360deg) rotateY(360deg)}}
+.cb u{position:absolute;inset:0;border:1px solid #2de2c6aa;background:#10d9b414;box-shadow:inset 0 0 8px #10d9b455,0 0 10px #10d9b433}
+.cb u:nth-child(1){transform:translateZ(calc(var(--z)/2))}.cb u:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--z)/2))}
+.cb u:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--z)/2))}.cb u:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--z)/2))}
+.cb u:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--z)/2))}.cb u:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--z)/2))}
+#pt2{position:relative;display:flex;font:700 clamp(2.8rem,13vw,8rem)/1.1 'Playfair Display',Georgia,serif;color:#eafffb;text-shadow:0 0 36px #10d9b455}
+#pt2 span{display:inline-block;animation:gin 1s var(--pop) var(--dl) both}
+@keyframes gin{from{translate:var(--x) var(--y);rotate:var(--r);opacity:.4}to{translate:0 0;rotate:0deg;opacity:1}}
+#wt{position:relative;margin-top:6px;font:600 .8rem Inter,sans-serif;letter-spacing:.5em;color:#7ef0dc;animation:wtf .8s ease .1s both}@keyframes wtf{from{opacity:0;translate:0 8px}}
+#ld.out #pt2{scale:1.1;transition:scale .6s var(--e)}#ld.out #pt2 span{animation:gout .6s var(--e) both}
+@keyframes gout{from{translate:0 0;rotate:0deg;opacity:1}to{translate:var(--x) var(--y);rotate:var(--r);opacity:0}}
+#ld.out #wt,#ld.out #cubes{opacity:0;transition:opacity .4s}
+/* --- 2. ID CARD BANDUL --- */
+#lan{animation:none}
+#idc{transition:none;transform-origin:50% 0;touch-action:none;will-change:transform}
+#shd{position:absolute;left:50%;bottom:4px;width:200px;height:24px;margin-left:-100px;border-radius:50%;background:radial-gradient(#000c,transparent 70%);filter:blur(6px);translate:var(--sx,0px) 0;scale:var(--ss,1) 1;opacity:var(--so,.6);z-index:-1;pointer-events:none}
+[data-theme=light] #shd{background:radial-gradient(#0f122255,transparent 70%)}
+/* --- 3. TENTANG SAYA --- */
+.abw{position:relative;width:min(100%,250px);margin:0 auto 16px;transform:perspective(700px) translate3d(var(--px,0px),calc(var(--py,0px) + var(--sp,0px)),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e)}
+.abw::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,#ffffffcc 30%,#ffffff40 52%,transparent 72%);filter:blur(10px);animation:hl 5s ease-in-out infinite alternate;pointer-events:none}@keyframes hl{to{scale:1.08;opacity:.75}}
+[data-theme=light] .abw::before{background:radial-gradient(circle,#fff 30%,#c9b8ff99 55%,transparent 72%)}
+#about .pf{aspect-ratio:1;border-radius:50%;margin-bottom:0}
+#about .lbl{left:50%;bottom:10%;translate:-50% 0}
+.spot{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle 120px at var(--sx,50%) var(--sy,50%),#ffffff59,transparent 70%);opacity:0;transition:opacity .4s}
+.abw.m .spot{opacity:1}
+.dp{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffe9a8;left:var(--l);top:var(--t);pointer-events:none;translate:calc(var(--mxn,0)*var(--k)*1px) calc(var(--myn,0)*var(--k)*1px);transition:translate .5s var(--e);animation:dpf var(--du) ease-in-out infinite alternate}
+@keyframes dpf{to{transform:translate(6px,-12px)}}
+#about .rv:nth-child(2):not(.in){scale:.8;rotate:-6deg;translate:0 40px}
+#about .rv:first-child p{opacity:0;translate:0 22px;transition:opacity .8s var(--e) calc(.2s + var(--i,0)*.18s),translate .8s var(--e) calc(.2s + var(--i,0)*.18s)}
+#about .rv.in:first-child p{opacity:1;translate:0 0}
+#about .rv:first-child p:nth-of-type(2){--i:1}#about .rv:first-child p:nth-of-type(3){--i:2}
+/* --- 4. BACKGROUND ELEGANT --- */
+:root{--bg:#050508}:root[data-theme=light]{--bg:#FAFAF7}
+body::before,body::after{display:none}
+.hero::before{opacity:.22}
+#au{inset:-30px;background:radial-gradient(120% 90% at 8% 0%,#1d0a3a66,transparent 60%),radial-gradient(120% 100% at 100% 100%,#04303a55,transparent 62%)}
+[data-theme=light] #au{background:radial-gradient(120% 90% at 8% 0%,#e6defa99,transparent 60%),radial-gradient(120% 100% at 100% 100%,#d8ecfa99,transparent 62%)}
+#au b{width:60vmax;height:60vmax;filter:blur(120px)}
+#au .au1{left:-18vmax;top:-18vmax;background:#4c1d95;opacity:.18;animation:a4 20s ease-in-out infinite alternate}
+#au .au2{right:-18vmax;bottom:-18vmax;left:auto;top:auto;background:#0e7490;opacity:.15;animation:a5 20s ease-in-out infinite alternate}
+@keyframes a4{to{transform:translate(10vmax,8vmax) scale(1.12)}}@keyframes a5{to{transform:translate(-10vmax,-8vmax) scale(1.1)}}
+[data-theme=light] #au .au1{background:#c4b5fd;opacity:.35}[data-theme=light] #au .au2{background:#a5d8ff;opacity:.3}
+#vg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 40%,#000000b3 100%)}
+[data-theme=light] #vg{background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,#d8d2c033 100%)}
+#streak{position:fixed;left:0;top:0;width:150vmax;height:1px;margin-left:-75vmax;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff40,transparent);rotate:-45deg;opacity:0;animation:stk 12s linear infinite}
+[data-theme=light] #streak{background:linear-gradient(90deg,transparent,#8a7fd655,transparent)}
+@keyframes stk{0%{translate:-30vw -30vh;opacity:0}10%,90%{opacity:1}100%{translate:130vw 130vh;opacity:0}}
+#dust s{background:#ffe2a0;animation-name:dust2}[data-theme=light] #dust s{background:#b8963c}
+@keyframes dust2{0%{translate:0 0;opacity:0}15%{opacity:.25}50%{opacity:.1}85%{opacity:.25}to{translate:var(--dx,0px) -110vh;opacity:0}}
+#glw{width:500px;height:500px;margin:-250px;opacity:.12;background:radial-gradient(#7C3AED,#0e7490 45%,transparent 70%)}
+@media(max-width:700px){#au .au1{opacity:.12}#au .au2{opacity:.1}}
 </style>
 <noscript><style>.rv{opacity:1;translate:none}#ld{display:none}</style></noscript>
 </head>
 <body>
-<div id="ld"><i></i><i></i><i></i><b class="f" id="lg">RMN<span>.</span></b><div id="lic"></div><b class="f" id="ln">0%</b><div id="lt"><div id="lk"><div id="lb"></div></div><em id="lo"></em></div><p id="lm"></p></div>
-<div id="au"><b class="au1"></b><b class="au2"></b><b class="au3"></b></div><div id="dust"></div><div id="glw"></div><div id="bar"></div>
+<div id="ld"><div id="lgw"></div><div id="cubes"></div><div id="pt2" aria-label="Portofolio"></div><p id="wt">WELCOME TO</p></div>
+<div id="au"><b class="au1"></b><b class="au2"></b></div><div id="vg"></div><div id="streak"></div><div id="dust"></div><div id="glw"></div><div id="bar"></div>
 <nav>
   <a href="#home" class="f">RMN.</a>
   <div class="links"><a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#music">Musik</a><a href="#focus">Fokus</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a></div>
@@ -340,9 +399,9 @@ nav .sp{position:relative}nav .sp::after{content:"";position:absolute;inset:-2px
     <p class="mut" data-in style="--w:1.8s">Saya membantu bisnis dan individu membangun website yang modern, cepat, dan mudah digunakan.</p>
     <div class="cta" data-in style="--w:1.95s"><a href="#projects" class="btn bk mg">View My Work <span class="ar">→</span></a><a href="cv.pdf" download class="btn ol mg">Download CV</a></div>
   </div>
-  <div id="vis" data-in style="--w:.9s"><div id="halo"></div><div id="lan"><div id="rope"><div class="rt"></div></div><div class="clip"></div>
+  <div id="vis" data-in style="--w:.9s"><div id="halo"></div><div id="shd"></div><div id="lan"><div id="rope"><div class="rt"></div></div><div class="clip"></div>
     <div class="card" id="idc">
-      <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Reyhan Muhammad Nabih" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"><span class="lbl">Dark Mode 🖤</span></div>
+      <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Reyhan Muhammad Nabih" onerror="this.remove()"><img class="i2" src="foto2.jpeg" alt="" onerror="if(this.src.endsWith('.jpeg')){this.src='foto2.jpg'}else{this.remove()}"><span class="lbl">Dark Mode 🖤</span></div>
       <h3>Reyhan Muhammad Nabih</h3><p class="mut">Junior Web Developer · PPLG</p>
     </div>
   </div></div>
@@ -359,7 +418,7 @@ nav .sp{position:relative}nav .sp::after{content:"";position:absolute;inset:-2px
     <p>Saat ini saya terbuka untuk proyek freelance baru. Silakan menghubungi saya untuk mendiskusikan kebutuhan Anda.</p>
   </div>
   <div class="card rv">
-    <div class="pf">RMN<img class="i1" src="foto.jpg" alt="Foto Reyhan" onerror="this.remove()"><img class="i2" src="foto2.jpg" alt="" onerror="this.remove()"><span class="lbl">Alter Ego</span></div>
+    <div class="abw"><div class="pf">RMN<img class="i1" src="foto.jpg" alt="Foto Reyhan" onerror="this.remove()"><img class="i2" src="foto2.jpeg" alt="" onerror="if(this.src.endsWith('.jpeg')){this.src='foto2.jpg'}else{this.remove()}"><span class="lbl">Alter Ego</span><span class="spot"></span></div></div>
     <p><b>Junior Web Developer</b><br>Bandung, Indonesia<br>Terbuka untuk proyek</p>
   </div>
 </div></section>
@@ -471,8 +530,7 @@ c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.cli
 set('--x',x+'px');set('--y',y+'px');if(!calm){set('--rx',clamp((.5-y/r.height)*k,-12,12)+'deg');set('--ry',clamp((x/r.width-.5)*k,-12,12)+'deg');set('--lift','-8px')}};
 c.onpointerleave=()=>{c.classList.remove('h');['--x','--y','--rx','--ry','--lift'].forEach(p=>c.style.removeProperty(p))}})}
 function loop(t){const h=Math.min((t-last)/1000,.033);last=t;
-if(drag){a+=(ta-a)*.25;y+=(ty-y)*.25;av=vy=0}else{av+=-a*50*h;av*=Math.pow(.3,h);a=clamp(a+av*h,-32,32);vy+=-y*100*h;vy*=Math.pow(.12,h);y=clamp(y+vy*h,-25,80)}
-lan.style.transform=`rotate(${a.toFixed(2)}deg)`;rope.style.height=(60+y).toFixed(1)+'px';
+phys(h);
 if(scrollY!==ly){if(ly>=0&&!calm)av+=clamp(scrollY-ly,-60,60)*.5;ly=scrollY;
 $('#bar').style.width=(ly/(R.scrollHeight-innerHeight||1)*100)+'%';$('#up').classList.toggle('s',ly>500);
 let cur='home';$$('header[id],section[id]').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<200&&s.id!=='bring')cur=s.id;
@@ -481,11 +539,11 @@ $$('.links a').forEach(l=>l.classList.toggle('on',l.hash==='#'+cur));
 $('nav').classList.toggle('sc',ly>40);if(!calm)$('#wc').style.setProperty('--wy',ly*.35+'px')}
 if(mx>-999){gx+=(mx-gx)*.06;gy+=(my-gy)*.06;glw.style.translate=`${gx}px ${gy}px`;
 if(!calm){ax+=((mx/innerWidth-.5)*50-ax)*.06;ay+=((my/innerHeight-.5)*50-ay)*.06}}
-if(!calm&&fine)aur.style.translate=`${ax}px ${ay-clamp(ly*.01,0,20)}px`;
+if(!calm&&fine)aur.style.translate=`0px ${-clamp(ly*.01,0,15)}px`;
 requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 $('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-if(!fine)$$('#about .pf').forEach(p=>p.onclick=()=>{if(!moved)p.classList.toggle('alt')});
+
 
 // GANTI DI SINI: planet [nama, deskripsi, ikon, warna, orbit 0-2, sudut, warna teks]
 const P=[['HTML','Struktur website','&lt;/&gt;','#e8590c',0,0],['CSS','Tampilan & animasi','{ }','#1c7ed6',0,180],['JavaScript','Interaksi & logika','JS','#ffd43b',1,60,'#111'],['PHP','Fitur dinamis di server','PHP','#7048e8',1,240],['Canva','Desain visual','🎨','#e64980',2,130],['GitHub','Simpan & bagikan kode','🐙','#e9ecef',2,310,'#111']];
@@ -503,23 +561,17 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('.pl'))hide()});
 
 
 // ===== LOADING (3.2 dtk). GANTI DI SINI: durasi, teks, ikon =====
-const DUR=calm?1:3200,MSG=['Halo, selamat datang','Memuat Portofolio','Menyiapkan Desain','Menyiapkan Foto Dark','Hampir Selesai'],IC=['💻','🎨','🌶️'];
 $('#hi').innerHTML=[...'Halo, saya'].map((c,i)=>`<i style="--w:${(.5+i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('');
 // nama serif huruf per huruf
 $('#nm').innerHTML='Reyhan Muhammad Nabih'.split(' ').map((w,j,A)=>`<em>${[...w].map((c,i)=>`<i style="--w:${(.95+(A.slice(0,j).join('').length+j+i)*.045).toFixed(2)}s">${c}</i>`).join('')}</em>`).join(' ');
 // teks motif lanyard
 {const T='REYHAN • PPLG • DEVELOPER • RMN • '.repeat(6);$('.rt').innerHTML=`<b>${T}</b><b>${T}</b>`}
-const ld=$('#ld'),ln=$('#ln');
-for(let i=0;i<(innerWidth<700?10:20);i++){const q=document.createElement('s');q.style.cssText=`left:${Math.random()*100}%;animation-duration:${3+Math.random()*3}s;animation-delay:-${Math.random()*5}s`;ld.append(q)}
-function boom(x,y){for(let i=0;i<12;i++){const q=document.createElement('i'),a=i*.524;q.className='spk';q.style.cssText=`left:${x}px;top:${y}px;z-index:1001;background:${['#00D4FF','#7C3AED','#ff5c8a'][i%3]};--dx:${Math.cos(a)*90}px;--dy:${Math.sin(a)*90}px`;document.body.append(q);setTimeout(()=>q.remove(),700)}}
-let lp=-1,lm=-1,lc=-1;const t0=performance.now();
-(function load(t){const p=clamp((t-t0)/DUR,0,1),e=(1-Math.cos(Math.PI*p))/2,pc=Math.round(e*100),mi=Math.min(4,Math.floor(p*5)),ci=Math.floor((t-t0)/500)%3;
-ln.textContent=pc+'%';if(pc!==lp){lp=pc;ln.classList.remove('bp');void ln.offsetWidth;ln.classList.add('bp')}
-$('#lb').style.transform=`scaleX(${e})`;$('#lo').style.left=e*100+'%';
-if(mi!==lm){lm=mi;$('#lm').innerHTML=`<span class="m">${MSG[mi]}<span class="dts"><span>.</span><span>.</span><span>.</span></span></span>`}
-if(ci!==lc){lc=ci;$('#lic').innerHTML=`<span>${IC[ci]}</span>`}
-if(p<1)requestAnimationFrame(load);else{ld.classList.add('fin');boom(innerWidth/2,innerHeight/2);
-setTimeout(()=>{ld.classList.add('x');R.classList.add('go');setTimeout(type,1400);nameDone()},300)}})(t0);
+// ===== LOADING ala Daffa: huruf "Portofolio" mencar -> terbang menyatu (2.5 dtk). GANTI DI SINI: kata & durasi =====
+const ld=$('#ld'),pt2=$('#pt2'),rnd=(a,b)=>a+Math.random()*(b-a),LDT=calm?50:2500;
+pt2.innerHTML=[...'Portofolio'].map((c,i)=>`<span style="--x:${rnd(-220,220).toFixed(0)}px;--y:${(-rnd(220,480)).toFixed(0)}px;--r:${rnd(-200,200).toFixed(0)}deg;--dl:${(i*.1).toFixed(2)}s">${c}</span>`).join('');
+// kubus 3D melayang (8 di PC, 4 di HP)
+$('#cubes').innerHTML=[[10,26],[88,22],[16,74],[84,72],[50,12],[50,86],[5,50],[95,52]].slice(0,innerWidth<700?4:8).map(([l,t])=>`<div class="cw" style="left:${l}%;top:${t}%;--fd:${rnd(3,6).toFixed(1)}s;--z:${rnd(18,32).toFixed(0)}px;animation-delay:-${rnd(0,4).toFixed(1)}s"><div class="cb"><u></u><u></u><u></u><u></u><u></u><u></u></div></div>`).join('');
+setTimeout(()=>{ld.classList.add('out');setTimeout(()=>{ld.classList.add('x');R.classList.add('go');setTimeout(type,1400);nameDone();swing(42)},600)},LDT);
 
 // ===== KARTU DI HP: auto-angkat saat masuk layar, tahan = tilt + ripple + getar =====
 if(!fine){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;c.style.setProperty('--lift','-8px');c.classList.add('h');setTimeout(()=>{if(!c.classList.contains('hold')){c.classList.remove('h');c.style.removeProperty('--lift')}},1200)}}),{threshold:.6});
@@ -572,11 +624,45 @@ function nameDone(){setTimeout(()=>{const n=$('#nm');n.textContent='Reyhan Muham
 if(fine&&!calm)n.addEventListener('pointerenter',()=>{for(let i=0;i<3;i++){const u=document.createElement('u');u.style.left=10+Math.random()*80+'%';u.style.top=Math.random()*80+'%';u.style.animationDelay=i*.12+'s';n.append(u);setTimeout(()=>u.remove(),1000)}})},calm?50:2900)}
 
 // ===== BACKGROUND: star dust (CSS animasi, elemen dibuat sekali). GANTI DI SINI: jumlah =====
-for(let i=0;i<(innerWidth<700?12:30);i++){const q=document.createElement('s');q.style.cssText=`left:${Math.random()*100}%;animation-duration:${14+Math.random()*16}s;animation-delay:-${Math.random()*20}s;--dx:${(Math.random()-.5)*80}px;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px`;$('#dust').append(q)}
+for(let i=0;i<(innerWidth<700?10:25);i++){const q=document.createElement('s');q.style.cssText=`left:${Math.random()*100}%;animation-duration:${40+Math.random()*30}s;animation-delay:-${Math.random()*40}s;--dx:${(Math.random()-.5)*80}px;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px`;$('#dust').append(q)}
 
 // ===== ANIMASI TAMBAHAN: judul section, footer berjalan =====
 $$('h2').forEach(h=>{h.classList.add('hd');io.observe(h)});
-$('.fm div').textContent='Dibuat oleh Reyhan MN, nu kasep   •   '.repeat(14);
+$('.fm div').textContent='Dibuat dengan ❤️ oleh Reyhan   •   '.repeat(14);
+
+// ===== ID CARD BANDUL: ayunan awal, tarik mouse, molar, mental + squash&stretch, tap = spin 360 =====
+let ct=0,cv=0,sp=-1;const shd=$('#shd');
+function swing(d){a=d;av=0;y=0}                       // GANTI DI SINI: amplitudo awal (derajat)
+function phys(h){h=Math.max(h,.004);let tgt=0;
+if(fine&&!drag&&mx>-999){const r=idc.getBoundingClientRect(),dx=mx-(r.x+r.width/2),dy=my-(r.y+r.height/2),ox=Math.max(Math.abs(dx)-r.width/2,0),oy=Math.max(Math.abs(dy)-r.height/2,0);
+if(Math.hypot(ox,oy)<100)tgt=-clamp(dx,-120,120)*.05}   // mouse <100px: kartu ketarik sedikit
+if(drag){const na=a+(ta-a)*.3,ny=y+(ty-y)*.3;av=clamp((na-a)/h,-600,600);vy=clamp((ny-y)/h,-900,900);a=na;y=ny}
+else{av+=(tgt-a)*18*h;av*=Math.pow(.45,h);a=clamp(a+av*h,-46,46);vy+=-y*140*h;vy*=Math.pow(.04,h);y=clamp(y+vy*h,-22,75)}
+cv+=(a-ct)*70*h;cv*=Math.pow(.05,h);ct+=cv*h;const rel=clamp((ct-a)*.7,-25,25);
+let spin=0;if(sp>=0){sp+=h;if(sp>=1)sp=-1;else spin=(1-Math.cos(Math.PI*sp))/2*360}
+const q=clamp(vy/900,-.2,.2)+clamp(y/75*.06,0,.06);
+lan.style.transform=`rotate(${a.toFixed(2)}deg)`;rope.style.height=Math.max(38,60+y).toFixed(1)+'px';
+idc.style.transform=`perspective(800px) rotate(${rel.toFixed(2)}deg) rotateY(${spin.toFixed(1)}deg) scale(${(1-q*.8).toFixed(3)},${(1+q).toFixed(3)})`;
+const ab=Math.abs(a);shd.style.setProperty('--sx',(Math.sin(a*Math.PI/180)*70).toFixed(1)+'px');shd.style.setProperty('--ss',(1-ab/70*.4).toFixed(3));shd.style.setProperty('--so',(.65-ab/46*.35).toFixed(2))}
+let a0=0,y0=0;
+idc.onpointerdown=e=>{drag=1;moved=0;sx=e.clientX;sy=e.clientY;a0=a;y0=y;ta=a;ty=y;try{idc.setPointerCapture(e.pointerId)}catch(_){}};
+idc.onpointermove=e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>5)moved=1;ta=clamp(a0-dx*.35,-45,45);ty=clamp(y0+dy*.6,0,75)};
+idc.onpointerup=()=>{if(drag&&!moved)sp=0;drag=0};idc.onpointercancel=()=>drag=0;
+
+// ===== TENTANG SAYA: parallax mouse/jari, spotlight, debu, scroll =====
+const abw=$('#about .abw'),abS=$('#about'),abPf=abw.firstElementChild;
+for(let i=0;i<6;i++){const u=document.createElement('u'),g=(i*60+rnd(-15,15))*Math.PI/180,r=58+rnd(0,12);u.className='dp';
+u.style.cssText=`--l:${(50+Math.cos(g)*r).toFixed(1)}%;--t:${(50+Math.sin(g)*r).toFixed(1)}%;--k:${rnd(8,22).toFixed(0)};--du:${rnd(3,6).toFixed(1)}s`;abw.append(u)}
+const abSet=(nx,ny,x,y)=>{const v=(k,x)=>abw.style.setProperty(k,x);v('--px',nx*15+'px');v('--py',ny*15+'px');v('--ry',nx*5+'deg');v('--rx',-ny*5+'deg');v('--mxn',nx);v('--myn',ny);v('--sx',x+'px');v('--sy',y+'px')};
+const abReset=()=>{abw.classList.remove('m');abSet(0,0,0,0)};
+abS.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=abS.getBoundingClientRect(),q=abPf.getBoundingClientRect();
+abw.classList.add('m');abSet(clamp((e.clientX-(r.x+r.width/2))/(r.width/2),-1,1),clamp((e.clientY-(r.y+r.height/2))/(r.height/2),-1,1),e.clientX-q.x,e.clientY-q.y)});
+abS.addEventListener('pointerleave',abReset);
+abw.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const r=abw.getBoundingClientRect();abSet(clamp((e.clientX-(r.x+r.width/2))/(r.width/2),-1,1),clamp((e.clientY-(r.y+r.height/2))/(r.height/2),-1,1),0,0)});
+['pointerup','pointercancel'].forEach(v=>abw.addEventListener(v,e=>{if(e.pointerType!=='mouse')abReset()}));
+if(!fine)abPf.onclick=()=>abPf.classList.toggle('alt');   // HP: tap = foto 1 <-> foto 2
+const abSc=()=>{const r=abS.getBoundingClientRect();abw.style.setProperty('--sp',clamp((r.y+r.height/2-innerHeight/2)*.06,-24,24)+'px')};
+addEventListener('scroll',abSc,{passive:true});abSc();
 </script>
 </body>
 </html>
